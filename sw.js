@@ -1,11 +1,11 @@
 /* global __FILES__, __PAGES__ */
 // Offline cache for the standalone Útikész app. The build fills in the
 // version and the file list (see offlineServiceWorker in vite.config.ts).
-const CACHE = "utikesz-52442da27a83";
-const FILES = ["./","apple-touch-icon-utikesz.png","assets/SourceSerif4-Regular-IpLKW43r.ttf","assets/brand-BmZPmFJi.css","assets/brand-D68J2c4-.js","assets/brand-logo-FUcf9O6A.png","assets/cover-picker-CSuop7YY.js","assets/cover-picker-gQGF4XJM.css","assets/figtree-latin-ext-wght-normal-DCwSJGxG.woff2","assets/figtree-latin-wght-normal-D_ZTVpCC.woff2","assets/guide-cards-vkExUno4.js","assets/index-mlXfEGGY.js","assets/index-pVr8jCdS.css","assets/jsx-runtime-CB2SzCab.js","assets/leaflet-src-BkZtBaGN.js","assets/pdf-Qu-aY_yi.js","assets/pdf.worker.min-BQ4fozmn.js","assets/pdf.worker.min-rsCePomN.mjs","brand-logo.png","icon-192.png","icon-512.png","icon.svg","index.html","manifest.webmanifest"];
+const CACHE = "utikesz-41a3279ece62";
+const FILES = ["./","apple-touch-icon-utikesz.png","assets/SourceSerif4-Regular-IpLKW43r.ttf","assets/brand-BPTnrhb-.js","assets/brand-BySCb97_.css","assets/brand-logo-FUcf9O6A.png","assets/cover-picker-DGRr5UzX.js","assets/cover-picker-gQGF4XJM.css","assets/figtree-latin-ext-wght-normal-DCwSJGxG.woff2","assets/figtree-latin-wght-normal-D_ZTVpCC.woff2","assets/guide-cards-CH725eTL.js","assets/index-CPyJK8Wg.js","assets/index-pVr8jCdS.css","assets/jsx-runtime-CB2SzCab.js","assets/leaflet-src-BkZtBaGN.js","assets/pdf-CGVgD232.js","assets/pdf.worker.min-BQ4fozmn.js","assets/pdf.worker.min-rsCePomN.mjs","brand-logo.png","icon-192.png","icon-512.png","icon.svg","index.html","manifest.webmanifest"];
 // The other pages (offer studio, website, workshop) and their files. They
 // are not downloaded with the phone app, only once someone opens them.
-const PAGES = {"szervezo.html":["apple-touch-icon-szervezo.png","assets/Figtree-Bold-CnuFHRRE.ttf","assets/Figtree-Regular-VtLqxhSM.ttf","assets/Figtree-SemiBold-B0xMtDcJ.ttf","assets/brand-Bzz4veXy.png","assets/studio-BzX0kZob.js","assets/studio-CfoBoXSG.css","assets/szervezo-bPO7V9FP.js","icon-szervezo-192.png","icon-szervezo-512.png","icon-szervezo.svg","manifest-szervezo.webmanifest"],"honlap.html":["assets/honlap-79YLEtMr.js","assets/honlap-BbYsLA1C.css","assets/site-model-C55az8FI.js","assets/site-store-BHJNPCT_.js","site-Figtree-Regular.ttf","site-Figtree-SemiBold.ttf","site-SourceSerif4-Regular.ttf","site-app-demo-2-poster.jpg","site-app-demo-2.mp4","site-app-demo-2.webm","site-app-demo-3-poster.jpg","site-app-demo-3.mp4","site-app-demo-3.webm","site-app-packing.jpg","site-app-places.jpg","site-athen-betekinto-01.webp","site-athen-betekinto-02.webp","site-athen-cover.webp","site-hero-athens.webp","site-hero-cafe.webp","site-krakko-betekinto-01.webp","site-krakko-betekinto-02.webp","site-krakko-cover.webp","site-krakko-egy-nap-borito.webp","site-krakko-preview-programs.webp","site-krakko-preview-sights.webp","site-malta-betekinto-01.webp","site-malta-betekinto-02.webp","site-malta-cover.webp","site-utikesz-logo.png","site.css"],"muhely.html":["assets/Figtree-Bold-CnuFHRRE.ttf","assets/Figtree-Regular-VtLqxhSM.ttf","assets/Figtree-SemiBold-B0xMtDcJ.ttf","assets/brand-Bzz4veXy.png","assets/brand-logo-muhely-C_QWlDyt.png","assets/muhely-DKZ_UkTi.js","assets/muhely-DlTIU6FZ.css","assets/site-model-C55az8FI.js","assets/site-store-BHJNPCT_.js","assets/studio-BzX0kZob.js","assets/studio-CfoBoXSG.css"]};
+const PAGES = {"szervezo.html":["apple-touch-icon-szervezo.png","assets/Figtree-Bold-CnuFHRRE.ttf","assets/Figtree-Regular-VtLqxhSM.ttf","assets/Figtree-SemiBold-B0xMtDcJ.ttf","assets/brand-Bzz4veXy.png","assets/studio-CfoBoXSG.css","assets/studio-Clv5IZZX.js","assets/szervezo-CRBBieCr.js","icon-szervezo-192.png","icon-szervezo-512.png","icon-szervezo.svg","manifest-szervezo.webmanifest"],"honlap.html":["assets/honlap-79YLEtMr.js","assets/honlap-BbYsLA1C.css","assets/site-model-C55az8FI.js","assets/site-store-BHJNPCT_.js","site-Figtree-Regular.ttf","site-Figtree-SemiBold.ttf","site-SourceSerif4-Regular.ttf","site-app-demo-2-poster.jpg","site-app-demo-2.mp4","site-app-demo-2.webm","site-app-demo-3-poster.jpg","site-app-demo-3.mp4","site-app-demo-3.webm","site-app-packing.jpg","site-app-places.jpg","site-athen-betekinto-01.webp","site-athen-betekinto-02.webp","site-athen-cover.webp","site-hero-athens.webp","site-hero-cafe.webp","site-krakko-betekinto-01.webp","site-krakko-betekinto-02.webp","site-krakko-cover.webp","site-krakko-egy-nap-borito.webp","site-krakko-preview-programs.webp","site-krakko-preview-sights.webp","site-malta-betekinto-01.webp","site-malta-betekinto-02.webp","site-malta-cover.webp","site-utikesz-logo.png","site.css"],"muhely.html":["assets/Figtree-Bold-CnuFHRRE.ttf","assets/Figtree-Regular-VtLqxhSM.ttf","assets/Figtree-SemiBold-B0xMtDcJ.ttf","assets/brand-Bzz4veXy.png","assets/brand-logo-muhely-C_QWlDyt.png","assets/muhely-Bqtlz6Vi.js","assets/muhely-DlTIU6FZ.css","assets/site-model-C55az8FI.js","assets/site-store-BHJNPCT_.js","assets/studio-CfoBoXSG.css","assets/studio-Clv5IZZX.js"]};
 
 // Saves a page and its files for offline use; a failed file is skipped.
 async function keepPage(name) {
@@ -122,7 +122,7 @@ self.addEventListener("fetch", (event) => {
         pageUrl.hash = "";
         if (pageUrl.pathname === new URL(self.registration.scope).pathname)
           pageUrl.pathname += "index.html";
-        const cached = await cache.match(pageUrl.href);
+        const cached = await cache.match(pageUrl.href, { ignoreVary: true });
         try {
           const fresh = await Promise.race([
             fetch(request, { cache: "no-cache" }),
@@ -136,7 +136,10 @@ self.addEventListener("fetch", (event) => {
         } catch {}
         return cached || fetch(request);
       }
-      const cached = await cache.match(request);
+      // ignoreVary: files are cached without an Origin header, but module
+      // scripts ask with one; a server sending "Vary: Origin" would make
+      // every script miss the cache and the app fail to start offline.
+      const cached = await cache.match(request, { ignoreVary: true });
       if (cached) return cached;
       const response = await fetch(request);
       if (response.status === 200) await cache.put(request, response.clone()).catch(() => {});
