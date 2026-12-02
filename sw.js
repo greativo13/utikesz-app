@@ -1,11 +1,11 @@
 /* global __FILES__, __PAGES__ */
 // Offline cache for the standalone Útikész app. The build fills in the
 // version and the file list (see offlineServiceWorker in vite.config.ts).
-const CACHE = "utikesz-41a3279ece62";
-const FILES = ["./","apple-touch-icon-utikesz.png","assets/SourceSerif4-Regular-IpLKW43r.ttf","assets/brand-BPTnrhb-.js","assets/brand-BySCb97_.css","assets/brand-logo-FUcf9O6A.png","assets/cover-picker-DGRr5UzX.js","assets/cover-picker-gQGF4XJM.css","assets/figtree-latin-ext-wght-normal-DCwSJGxG.woff2","assets/figtree-latin-wght-normal-D_ZTVpCC.woff2","assets/guide-cards-CH725eTL.js","assets/index-CPyJK8Wg.js","assets/index-pVr8jCdS.css","assets/jsx-runtime-CB2SzCab.js","assets/leaflet-src-BkZtBaGN.js","assets/pdf-CGVgD232.js","assets/pdf.worker.min-BQ4fozmn.js","assets/pdf.worker.min-rsCePomN.mjs","brand-logo.png","icon-192.png","icon-512.png","icon.svg","index.html","manifest.webmanifest"];
+const CACHE = "utikesz-80ea8031e5a9";
+const FILES = ["./","apple-touch-icon-utikesz.png","assets/SourceSerif4-Regular-IpLKW43r.ttf","assets/brand-BPTnrhb-.js","assets/brand-BySCb97_.css","assets/brand-logo-FUcf9O6A.png","assets/cover-picker-BQ-nN6Fz.js","assets/cover-picker-gQGF4XJM.css","assets/figtree-latin-ext-wght-normal-DCwSJGxG.woff2","assets/figtree-latin-wght-normal-D_ZTVpCC.woff2","assets/guide-cards-D5QLh7t1.js","assets/index-C2IDTO1k.js","assets/index-pVr8jCdS.css","assets/jsx-runtime-CB2SzCab.js","assets/leaflet-src-BkZtBaGN.js","assets/pdf-DWKxskC7.js","assets/pdf.worker.min-BQ4fozmn.js","assets/pdf.worker.min-rsCePomN.mjs","brand-logo.png","icon-192.png","icon-512.png","icon.svg","index.html","manifest.webmanifest"];
 // The other pages (offer studio, website, workshop) and their files. They
 // are not downloaded with the phone app, only once someone opens them.
-const PAGES = {"szervezo.html":["apple-touch-icon-szervezo.png","assets/Figtree-Bold-CnuFHRRE.ttf","assets/Figtree-Regular-VtLqxhSM.ttf","assets/Figtree-SemiBold-B0xMtDcJ.ttf","assets/brand-Bzz4veXy.png","assets/studio-CfoBoXSG.css","assets/studio-Clv5IZZX.js","assets/szervezo-CRBBieCr.js","icon-szervezo-192.png","icon-szervezo-512.png","icon-szervezo.svg","manifest-szervezo.webmanifest"],"honlap.html":["assets/honlap-79YLEtMr.js","assets/honlap-BbYsLA1C.css","assets/site-model-C55az8FI.js","assets/site-store-BHJNPCT_.js","site-Figtree-Regular.ttf","site-Figtree-SemiBold.ttf","site-SourceSerif4-Regular.ttf","site-app-demo-2-poster.jpg","site-app-demo-2.mp4","site-app-demo-2.webm","site-app-demo-3-poster.jpg","site-app-demo-3.mp4","site-app-demo-3.webm","site-app-packing.jpg","site-app-places.jpg","site-athen-betekinto-01.webp","site-athen-betekinto-02.webp","site-athen-cover.webp","site-hero-athens.webp","site-hero-cafe.webp","site-krakko-betekinto-01.webp","site-krakko-betekinto-02.webp","site-krakko-cover.webp","site-krakko-egy-nap-borito.webp","site-krakko-preview-programs.webp","site-krakko-preview-sights.webp","site-malta-betekinto-01.webp","site-malta-betekinto-02.webp","site-malta-cover.webp","site-utikesz-logo.png","site.css"],"muhely.html":["assets/Figtree-Bold-CnuFHRRE.ttf","assets/Figtree-Regular-VtLqxhSM.ttf","assets/Figtree-SemiBold-B0xMtDcJ.ttf","assets/brand-Bzz4veXy.png","assets/brand-logo-muhely-C_QWlDyt.png","assets/muhely-Bqtlz6Vi.js","assets/muhely-DlTIU6FZ.css","assets/site-model-C55az8FI.js","assets/site-store-BHJNPCT_.js","assets/studio-CfoBoXSG.css","assets/studio-Clv5IZZX.js"]};
+const PAGES = {"szervezo.html":["apple-touch-icon-szervezo.png","assets/Figtree-Bold-CnuFHRRE.ttf","assets/Figtree-Regular-VtLqxhSM.ttf","assets/Figtree-SemiBold-B0xMtDcJ.ttf","assets/brand-Bzz4veXy.png","assets/studio-CfoBoXSG.css","assets/studio-DbaDOoQS.js","assets/szervezo-C3U6UuZG.js","icon-szervezo-192.png","icon-szervezo-512.png","icon-szervezo.svg","manifest-szervezo.webmanifest"],"honlap.html":["assets/honlap-79YLEtMr.js","assets/honlap-BbYsLA1C.css","assets/site-model-C55az8FI.js","assets/site-store-BHJNPCT_.js","site-Figtree-Regular.ttf","site-Figtree-SemiBold.ttf","site-SourceSerif4-Regular.ttf","site-app-demo-2-poster.jpg","site-app-demo-2.mp4","site-app-demo-2.webm","site-app-demo-3-poster.jpg","site-app-demo-3.mp4","site-app-demo-3.webm","site-app-packing.jpg","site-app-places.jpg","site-athen-betekinto-01.webp","site-athen-betekinto-02.webp","site-athen-cover.webp","site-hero-athens.webp","site-hero-cafe.webp","site-krakko-betekinto-01.webp","site-krakko-betekinto-02.webp","site-krakko-cover.webp","site-krakko-egy-nap-borito.webp","site-krakko-preview-programs.webp","site-krakko-preview-sights.webp","site-malta-betekinto-01.webp","site-malta-betekinto-02.webp","site-malta-cover.webp","site-utikesz-logo.png","site.css"],"muhely.html":["assets/Figtree-Bold-CnuFHRRE.ttf","assets/Figtree-Regular-VtLqxhSM.ttf","assets/Figtree-SemiBold-B0xMtDcJ.ttf","assets/brand-Bzz4veXy.png","assets/brand-logo-muhely-C_QWlDyt.png","assets/muhely-CPEgnMHT.js","assets/muhely-DlTIU6FZ.css","assets/site-model-C55az8FI.js","assets/site-store-BHJNPCT_.js","assets/studio-CfoBoXSG.css","assets/studio-DbaDOoQS.js"]};
 
 // Saves a page and its files for offline use; a failed file is skipped.
 async function keepPage(name) {
@@ -25,7 +25,7 @@ async function keepPage(name) {
 async function keptPages() {
   const names = [];
   for (const key of await caches.keys()) {
-    if (!key.startsWith("utikesz-") || key === CACHE || key === TILES) continue;
+    if (!key.startsWith("utikesz-") || key === CACHE || key === TILES || key === MOTIFS) continue;
     const old = await caches.open(key);
     for (const name of Object.keys(PAGES))
       if (
@@ -64,7 +64,10 @@ self.addEventListener("activate", (event) => {
           keys
             .filter(
               (key) =>
-                key.startsWith("utikesz-") && key !== CACHE && key !== TILES,
+                key.startsWith("utikesz-") &&
+                key !== CACHE &&
+                key !== TILES &&
+                key !== MOTIFS,
             )
             .map((key) => caches.delete(key)),
         ),
@@ -90,6 +93,27 @@ async function tile(request) {
   return response;
 }
 
+// Line drawings (motivumok/…) seen once stay across app updates, so a
+// trip's drawings show offline even after a new version replaced CACHE.
+// The cached copy answers at once; a fresh one is fetched in the background.
+const MOTIFS = "utikesz-motivumok";
+async function motif(event) {
+  const cache = await caches.open(MOTIFS);
+  const hit = await cache.match(event.request, { ignoreVary: true });
+  const fresh = fetch(event.request)
+    .then(async (response) => {
+      if (response.status === 200)
+        await cache.put(event.request, response.clone()).catch(() => {});
+      return response;
+    })
+    .catch(() => null);
+  if (hit) {
+    event.waitUntil(fresh);
+    return hit;
+  }
+  return (await fresh) || Response.error();
+}
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (
@@ -109,6 +133,10 @@ self.addEventListener("fetch", (event) => {
     request.destination === "audio"
   )
     return;
+  if (new URL(request.url).pathname.includes("/motivumok/")) {
+    event.respondWith(motif(event));
+    return;
+  }
   event.respondWith(
     (async () => {
       const cache = await caches.open(CACHE);
