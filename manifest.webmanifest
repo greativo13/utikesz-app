@@ -3,7 +3,7 @@
   "name": "Útikész – kalauz, útiterv, pakolólista",
   "short_name": "Útikész",
   "lang": "hu",
-  "start_url": "./",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#fbf5e9",

@@ -25,6 +25,13 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Útikész" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <script>
+      // utikesz.hu/ is the website's address: a browser visit to the bare root
+      // goes to the homepage; the installed app starts at index.html.
+      if (location.pathname.endsWith("/") && !location.hash && !location.search &&
+          !matchMedia("(display-mode: standalone)").matches && !navigator.standalone)
+        location.replace("honlap.html");
+    </script>
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./brand-logo.png" type="image/png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon-utikesz.png" />
@@ -74,6 +81,7 @@
         html:not([data-theme]) .boot { color: #a5ad9f; }
       }
     </style>
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c2d4dac08e9b43f994dd0b1c3fa74c93"}'></script>
     <script type="module" crossorigin src="./assets/index-CkQEJSyf.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/jsx-runtime-CB2SzCab.js">
     <link rel="modulepreload" crossorigin href="./assets/cover-picker-CP6CkXhB.js">
