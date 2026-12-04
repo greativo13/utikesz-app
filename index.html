@@ -28,9 +28,15 @@
     <script>
       // utikesz.hu/ is the website's address: a browser visit to the bare root
       // goes to the homepage; the installed app starts at index.html.
-      if (location.pathname.endsWith("/") && !location.hash && !location.search &&
-          !matchMedia("(display-mode: standalone)").matches && !navigator.standalone)
-        location.replace("honlap.html");
+      // Ad and tracking parameters (fbclid, utm_*, ...) still redirect, and are kept.
+      (() => {
+        const q = new URLSearchParams(location.search);
+        for (const k of [...q.keys()])
+          if (/^(utm_|fbclid$|gclid$|gbraid$|wbraid$|ttclid$|msclkid$|igshid$|mc_|_ga$)/.test(k)) q.delete(k);
+        if (location.pathname.endsWith("/") && !location.hash && ![...q.keys()].length &&
+            !matchMedia("(display-mode: standalone)").matches && !navigator.standalone)
+          location.replace("honlap.html" + location.search);
+      })();
     </script>
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./brand-logo.png" type="image/png" />
@@ -171,6 +177,6 @@
             } catch (e) {}
         }, 9000);
       })();
-    </script>
+    </script>
   </body>
 </html>
