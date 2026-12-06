@@ -50,6 +50,9 @@
   .kk .zaro .vasarlas{align-items:center}
   .kk .apro{font-size:13px;line-height:1.55;color:var(--muted);margin-top:14px}
   .kk .apro a,.kk details a{color:var(--ink)}
+  .kk .garancia{font-size:15px;line-height:1.5;color:var(--ink);margin:0;padding:10px 14px;background:var(--soft);border-radius:7px;max-width:520px}
+  .kk .zaro .garancia{background:var(--paper);margin:0 auto}
+  .kk .hatarido{font-size:15px;line-height:1.5;color:var(--ink);font-weight:600;margin:0}
 </style>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c2d4dac08e9b43f994dd0b1c3fa74c93"}'></script>
 </head>
@@ -66,10 +69,13 @@
         <li>7 programötlet, a karácsonyi vásártól a téli estékig</li>
         <li>10 gasztromegálló: hol egyél és mit kóstolj</li>
         <li>Érkezés, közlekedés, szálláskörnyékek és két térkép</li>
+        <li>Karácsonyi ajándéknak is: ingyenes ajándékkártyát adok hozzá</li>
       </ul>
       <div class="vasarlas">
         <a class="gomb" href="https://tally.so/r/RWM2jp?tipus=GO&amp;kalauz=Krakk%C3%B3%20kar%C3%A1csony%202026%E2%80%932027%20(3%20990%20Ft)" target="_blank" rel="noopener">Kérem a krakkói kalauzt –&nbsp;3&nbsp;990&nbsp;Ft</a>
+        <p class="hatarido" data-eddig="2026-12-21">Karácsony előtti utazáshoz vagy ajándéknak rendelj december 20-ig, hogy biztosan időben megérkezzen.</p>
         <p class="gomb-mellett">Banki átutalással fizetsz. A PDF-et a vételár beérkezése után 24 órán belül e-mailben küldöm.</p>
+        <p class="garancia"><strong>14 napos pénz-visszafizetési garancia:</strong> ha a kalauz nem vált be, egy e-mailre visszautalom az árát, kérdés nélkül.</p>
         <a class="masodlagos" href="#mintak">Előbb belenéznék: mintaoldalak ↓</a>
       </div>
     </div>
@@ -101,6 +107,7 @@
     <details><summary>Telefonon is jól olvasható?</summary><p>Igen. A PDF telefonon, tableten és nyomtatva is olvasható. Telefonon a benne lévő linkek is működnek, papíron értelemszerűen nem.</p></details>
     <details><summary>Ajándékba is megvehetem?</summary><p>Igen. Az űrlapon pipáld be az „Ajándékba veszem” lehetőséget, és írd be, kinek szól. Ingyenes ajándékkártyát is kapsz hozzá PDF-ben. A számla a te nevedre szól.</p></details>
     <details><summary>Miért csak átutalással lehet fizetni?</summary><p>Az Útikész egyelőre kis, egyszemélyes vállalkozás, ezért most banki átutalással működik. Az átutalás adatait a rendelés után rögtön megkapod.</p></details>
+    <details><summary>Mi van, ha nem tetszik?</summary><p>Az átadástól számított 14 napon belül írj a <a href="mailto:hello@utikesz.hu">hello@utikesz.hu</a> címre, és indoklás nélkül visszautalom a teljes vételárat. A részletek az <a href="./aszf.html#elallas">ÁSZF 7.5. pontjában</a> vannak.</p></details>
     <details><summary>Lefoglalja nekem a szállást vagy a programokat?</summary><p>Nem. Az Útikész tervet és információt ad, a szállást, a jegyeket és a programokat te foglalod le.</p></details>
   </section>
 
@@ -108,10 +115,12 @@
     <h2>Indulhat a karácsonyi Krakkó?</h2>
     <div class="vasarlas">
       <a class="gomb" href="https://tally.so/r/RWM2jp?tipus=GO&amp;kalauz=Krakk%C3%B3%20kar%C3%A1csony%202026%E2%80%932027%20(3%20990%20Ft)" target="_blank" rel="noopener">Kérem a krakkói kalauzt –&nbsp;3&nbsp;990&nbsp;Ft</a>
+      <p class="garancia"><strong>14 napos pénz-visszafizetési garancia.</strong> Ha nem vált be, visszautalom az árát.</p>
       <p class="gomb-mellett">Még nem döntöttél? <a href="./krakko-ingyenes.html">Kérd el ingyen az egynapos útvonalat</a>.</p>
     </div>
   </section>
 </main>
+<script>document.querySelectorAll("[data-eddig]").forEach(function(e){if(new Date()>=new Date(e.dataset.eddig+"T00:00:00+01:00"))e.remove();});</script>
 <footer class="wrap footer"><a class="brand" href="./honlap.html"><img src="./site-utikesz-logo.png" alt=""><span>Útikész</span></a><p class="legal-links"><a href="./aszf.html">ÁSZF</a> · <a href="./adatvedelem.html">Adatkezelési tájékoztató</a> · <a href="./impresszum.html">Impresszum</a></p><small>© 2026 Útikész</small></footer>
 </body>
 </html>
