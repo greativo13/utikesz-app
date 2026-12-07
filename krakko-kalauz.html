@@ -30,7 +30,10 @@
   .kk .gomb-mellett{font-size:14px;line-height:1.5;color:var(--muted);margin:0}
   .kk .masodlagos{font-size:15px;color:var(--ink)}
   .kk .borito{width:100%;max-width:400px;border-radius:10px;box-shadow:0 18px 40px rgba(13,53,32,.18);display:block}
-  @media (max-width:859px){.kk .borito{max-width:240px}}
+  .kk .borito-kicsi{display:none}
+  /* Mobilon a borító kicsiben a bevezető mellé kerül, hogy a hirdetés képe a képernyő tetején is látsszon; a fejléc kisebb, a fő gomb teljes szélességű */
+  @media (max-width:859px){.kk .borito-nagy{display:none}.kk .borito-kicsi{display:block;float:right;width:104px;height:auto;margin:4px 0 10px 14px;border-radius:6px;box-shadow:0 8px 20px rgba(13,53,32,.18)}.kk ul.pipa{clear:both}.kk .vasarlas>.gomb{width:100%;font-size:18px;padding:15px 16px}}
+  @media (max-width:700px){.header{min-height:64px}.header .brand{font-size:28px;gap:10px;letter-spacing:-1px}.header .brand img{width:40px;height:40px}.kk{padding-top:14px}}
   .kk ul.pipa{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:11px}
   .kk ul.pipa li{position:relative;padding-left:30px;font-size:16px;line-height:1.5;color:var(--ink)}
   .kk ul.pipa li::before{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border-radius:50%;background:var(--gold)}
@@ -72,7 +75,7 @@
     <div>
       <p class="edition">KRAKKÓ · KARÁCSONY 2026/2027 · PDF-KALAUZ</p>
       <h1>Krakkó karácsonykor, kész tervvel a zsebedben</h1>
-      <p class="bev">Ne a helyszínen keresgélj a telefonodon. Egy 24 oldalas kalauzban összeszedtem, mit érdemes megnézni, hol egyél, és hogyan közlekedj a téli Krakkóban.</p>
+      <img class="borito-kicsi" src="./site-krakko-cover.webp" alt="" width="400" height="566"><p class="bev">Ne a helyszínen keresgélj a telefonodon. Egy 24 oldalas kalauzban összeszedtem, mit érdemes megnézni, hol egyél, és hogyan közlekedj a téli Krakkóban.</p>
       <ul class="pipa">
         <li>9 látnivaló, nyitvatartással és tippekkel</li>
         <li>7 programötlet, a karácsonyi vásártól a téli estékig</li>
@@ -81,15 +84,14 @@
         <li>Karácsonyi ajándéknak is: ingyenes ajándékkártyát adok hozzá</li>
       </ul>
       <div class="vasarlas">
-        <a class="gomb" id="fogomb" href="https://tally.so/r/RWM2jp?tipus=GO&amp;kalauz=Krakk%C3%B3%20kar%C3%A1csony%202026%E2%80%932027%20(3%20990%20Ft)">Kérem a krakkói kalauzt –&nbsp;3&nbsp;990&nbsp;Ft</a>
-        <p class="gomb-mellett"><b>1 perces űrlap, regisztráció nélkül.</b> Most még nem fizetsz: az átutalás adatait a rendelés után kapod, és 8 napod van utalni.</p>
+        <a class="gomb" id="fogomb" href="https://tally.so/r/RWM2jp?tipus=GO&amp;kalauz=Krakk%C3%B3%20kar%C3%A1csony%202026%E2%80%932027%20(3%20990%20Ft)">Kérem a kalauzt –&nbsp;3&nbsp;990&nbsp;Ft</a>
+        <p class="gomb-mellett"><b>1 perces űrlap, regisztráció nélkül.</b> Most még nem fizetsz: az utalás adatait a rendelés után kapod (8 napod van rá), a PDF-et a beérkezés után 24 órán belül küldöm.</p>
         <p class="hatarido" data-eddig="2026-12-21">Karácsony előtti utazáshoz vagy ajándéknak rendelj december 20-ig, hogy biztosan időben megérkezzen.</p>
-        <p class="gomb-mellett">A PDF-et a vételár beérkezése után 24 órán belül e-mailben küldöm.</p>
         <a class="masodlagos" href="#mintak">Előbb belenéznék: mintaoldalak ↓</a>
       </div>
     </div>
     <div>
-      <img class="borito" src="./site-krakko-cover.webp" alt="A Krakkó karácsonykor kalauz borítója" width="400" height="566">
+      <img class="borito borito-nagy" src="./site-krakko-cover.webp" alt="A Krakkó karácsonykor kalauz borítója" width="400" height="566">
     </div>
   </div>
 
@@ -127,7 +129,7 @@
   <section class="zaro">
     <h2>Indulhat a karácsonyi Krakkó?</h2>
     <div class="vasarlas">
-      <a class="gomb" id="zarogomb" href="https://tally.so/r/RWM2jp?tipus=GO&amp;kalauz=Krakk%C3%B3%20kar%C3%A1csony%202026%E2%80%932027%20(3%20990%20Ft)">Kérem a krakkói kalauzt –&nbsp;3&nbsp;990&nbsp;Ft</a>
+      <a class="gomb" id="zarogomb" href="https://tally.so/r/RWM2jp?tipus=GO&amp;kalauz=Krakk%C3%B3%20kar%C3%A1csony%202026%E2%80%932027%20(3%20990%20Ft)">Kérem a kalauzt –&nbsp;3&nbsp;990&nbsp;Ft</a>
       <p class="gomb-mellett">1 perces űrlap. Most még nem fizetsz, utalni a visszaigazolás után kell.</p>
       <p class="gomb-mellett">Még nem döntöttél? <a href="./krakko-ingyenes.html">Kérd el ingyen az egynapos útvonalat</a>.</p>
     </div>
