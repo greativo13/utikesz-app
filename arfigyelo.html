@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Árfigyelő</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Árfigyelő">
@@ -14,44 +13,309 @@
 <link rel="apple-touch-icon" sizes="152x152" href="./arfigyelo-ikon-152.png">
 <link rel="apple-touch-icon" sizes="167x167" href="./arfigyelo-ikon-167.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./arfigyelo-ikon-180.png">
-<link rel="manifest" href="./manifest-arfigyelo.webmanifest?v=3">
+<link rel="manifest" href="./manifest-arfigyelo.webmanifest?v=4">
+<title>Útikész árfigyelő</title>
 <style>
-  body { margin:0; min-height:100vh; display:grid; place-items:center; background:#0d3520; color:#f3ead8;
-         font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; text-align:center; padding:24px; box-sizing:border-box; }
-  img { width:120px; height:120px; border-radius:26px; box-shadow:0 8px 24px rgba(0,0,0,.3); }
-  h1 { font:600 26px/1.2 Georgia, serif; margin:18px 0 6px; }
-  p { margin:6px auto; max-width:30em; color:#d9cfb8; }
-  a.gomb { display:inline-block; margin-top:16px; background:#c29d5c; color:#0d3520; font-weight:700;
-           text-decoration:none; padding:12px 24px; border-radius:99px; }
-  .tipp { margin-top:22px; font-size:14px; text-align:left; background:rgba(255,255,255,.06); border:1px solid rgba(194,157,92,.5);
-          border-radius:14px; padding:12px 16px; }
+  :root {
+    --paper:#fbf5e9; --card:#fffdf7; --ink:#0d3520; --muted:#60685c; --line:#d9d6c3;
+    --soft:#efefdc; --gold:#a17d3b; --good:#1d7a46; --goodbg:#e3f1e6; --warn:#9a5b12;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper:#12201a; --card:#1a2c24; --ink:#eef0e6; --muted:#a9b2a3; --line:#2e4238;
+            --soft:#22362d; --gold:#d2ad66; --good:#6fd39a; --goodbg:#1d3a2b; --warn:#e5a85a; }
+  }
+  * { box-sizing:border-box; }
   [hidden] { display:none !important; }
+  body { margin:0; background:var(--paper); color:var(--ink);
+         font:15px/1.45 Figtree, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width:1100px; margin:0 auto; padding:24px 16px 48px; }
+  header { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px; }
+  h1 { font:600 26px/1.2 Georgia, "Source Serif", serif; margin:0; }
+  .sub { color:var(--muted); font-size:13px; }
+  .minta { display:inline-block; background:var(--warn); color:#fff; font-size:12px; font-weight:600;
+           padding:2px 8px; border-radius:99px; margin-left:8px; vertical-align:middle; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:20px 0; }
+  .kpi { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .kpi b { display:block; font-size:24px; font-variant-numeric:tabular-nums; }
+  .kpi span { color:var(--muted); font-size:13px; }
+  .szuro { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px;
+           display:flex; flex-wrap:wrap; gap:14px 22px; align-items:center; }
+  .szuro label { display:flex; align-items:center; gap:8px; font-size:14px; }
+  .szuro select, .szuro input[type=search] { font:inherit; padding:5px 8px; border:1px solid var(--line);
+           border-radius:8px; background:var(--paper); color:var(--ink); }
+  input[type=range] { accent-color:var(--gold); width:160px; }
+  output { font-weight:600; font-variant-numeric:tabular-nums; min-width:76px; }
+  .nezet { display:flex; gap:6px; margin:18px 0 10px; }
+  .nezet button { font:inherit; border:1px solid var(--line); background:var(--card); color:var(--ink);
+           padding:6px 14px; border-radius:99px; cursor:pointer; }
+  .nezet button[aria-pressed=true] { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .kartyak { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; }
+  .k { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; display:flex;
+       flex-direction:column; gap:6px; }
+  .k.kal { border-color:var(--gold); box-shadow:inset 0 0 0 1px var(--gold); }
+  .k .fej { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .k h3 { margin:0; font-size:17px; }
+  .k .orsz { color:var(--muted); font-size:12px; }
+  .ar { font-size:22px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .ar.jo { color:var(--good); }
+  .cimke { display:inline-block; font-size:12px; font-weight:600; border-radius:99px; padding:2px 8px; }
+  .cimke.kalauz { background:var(--gold); color:#fff; }
+  .cimke.alatt { background:var(--goodbg); color:var(--good); }
+  .k .meta { color:var(--muted); font-size:13px; }
+  .k a, td a { color:var(--ink); font-weight:600; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line);
+          border-radius:12px; overflow:hidden; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); font-size:14px; }
+  th { background:var(--soft); font-weight:600; cursor:pointer; user-select:none; white-space:nowrap; }
+  td.num { font-variant-numeric:tabular-nums; white-space:nowrap; }
+  tr.kal td:first-child { box-shadow:inset 3px 0 0 var(--gold); }
+  .tablawrap { overflow-x:auto; }
+  .ures { color:var(--muted); padding:24px; text-align:center; }
+  .posztba { display:flex; align-items:center; gap:6px; font-size:13px; color:var(--muted); cursor:pointer; margin-top:2px; }
+  .posztba input { accent-color:var(--gold); width:16px; height:16px; }
+  .k.valasztott { outline:2px solid var(--ink); outline-offset:-2px; }
+  .poszt { position:sticky; bottom:12px; margin-top:16px; background:var(--ink); color:var(--paper); border-radius:14px;
+           padding:10px 14px; display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; box-shadow:0 6px 20px rgba(0,0,0,.18); }
+  .poszt b { font-variant-numeric:tabular-nums; }
+  .poszt .nevek { flex:1 1 200px; font-size:13px; opacity:.85; }
+  .poszt button { font:inherit; font-weight:600; border:0; border-radius:99px; padding:7px 14px; cursor:pointer; }
+  .poszt .fo { background:var(--gold); color:#fff; }
+  .poszt .masod { background:transparent; color:var(--paper); border:1px solid currentColor; }
+  .figy { margin:16px 0 0; background:var(--card); border:1px solid var(--warn); border-radius:12px; padding:12px 14px; font-size:14px; }
+  .figy a, .eszk a { color:var(--ink); font-weight:600; }
+  .eszk { margin-top:10px; font-size:14px; }
+  footer { margin-top:28px; color:var(--muted); font-size:12px; }
 </style>
 </head>
 <body>
-<main>
-  <img src="./icon-arfigyelo-512.png" alt="">
-  <h1>Útikész Árfigyelő</h1>
-  <p id="uzenet">Koppints a Megnyitás gombra.</p>
-  <a class="gomb" href="https://claude.ai/artifact/1HWVvuNCMLovELRaegBgSB">Megnyitás</a>
-  <div class="tipp" id="tipp">
-    <b>Kitétel a kezdőképernyőre</b><br>
-    iPad: Safari → Megosztás (négyzet nyíllal) → <i>Főképernyőhöz adás</i>.<br>
-    Android: Chrome → ⋮ menü → <i>Hozzáadás a kezdőképernyőhöz</i>.<br>
-    Utána az ikonra koppintva egyből megnyílik. Ugyanebben a böngészőben légy belépve a claude.ai-ra.
+<div class="wrap">
+  <header>
+    <h1>Olcsó járatok Budapestről <span id="mintaJel" class="minta" hidden>MINTAADAT</span></h1>
+    <div class="sub" id="frissitve"></div>
+  </header>
+
+  <p class="figy" id="mintaFigy" hidden><b>Ezek mintaárak, nem valódi járatok.</b> Valódi, naponta frissülő árakhoz egy ingyenes Travelpayouts-regisztráció kell (token és marker), ezt Claude beköti, amint megvan. Addig posztba ne tegyél innen árat: a Repjegy-tippet a légitársaság oldalán talált árból készítsd.</p>
+  <p class="eszk"><a href="./repjegy.html">Repjegy-tipp készítő →</a> (poszt, story és szöveg, tableten is)</p>
+
+  <section class="kpis" aria-label="Összesítés">
+    <div class="kpi"><b id="kAlatt">–</b><span>város a küszöb alatt</span></div>
+    <div class="kpi"><b id="kLegolcsobb">–</b><span id="kLegolcsobbHol">legolcsóbb oda-vissza</span></div>
+    <div class="kpi"><b id="kKalauz">–</b><span id="kKalauzHol">legolcsóbb kalauzos város</span></div>
+    <div class="kpi"><b id="kOssz">–</b><span>járat összesen</span></div>
+  </section>
+
+  <section class="szuro" aria-label="Szűrők">
+    <label>Küszöb <input type="range" id="kuszob" min="5000" max="80000" step="1000"> <output id="kuszobKi"></output></label>
+    <label><input type="checkbox" id="csakAlatt" checked> csak küszöb alatt</label>
+    <label><input type="checkbox" id="csakKalauz"> csak kalauzos városok</label>
+    <label><input type="checkbox" id="csakKozvetlen"> csak közvetlen</label>
+    <label>Hónap <select id="honap"><option value="">mind</option></select></label>
+    <label><input type="search" id="kereso" placeholder="Város keresése…"></label>
+  </section>
+
+  <div class="nezet" role="group" aria-label="Nézet">
+    <button id="nVaros" aria-pressed="true">Városonként a legolcsóbb</button>
+    <button id="nMind" aria-pressed="false">Minden járat</button>
   </div>
-</main>
+
+  <main id="lista"></main>
+
+  <div class="poszt" id="posztSav" hidden>
+    <span><b id="posztDb">0</b> város a posztban</span>
+    <span class="nevek" id="posztNevek"></span>
+    <button class="masod" id="posztTorol">Kijelölés törlése</button>
+    <button class="fo" id="posztMasol">Poszt-csomag másolása</button>
+  </div>
+
+  <footer>
+    Ár a lekérdezéskor, változhat. Forrás: Travelpayouts / Aviasales gyorsítótár, foglalás előtt ellenőrizd.
+    Az adatot a <code>figyelo.mjs</code> frissíti naponta.
+  </footer>
+</div>
+
+<script src="./arfigyelo-adat.js?v=1"></script>
 <script>
-  // Only an icon launch (home-screen web app) goes straight on. In a normal
-  // browser tab the page stays, so the tablet saves this page and its icon.
-  const app = navigator.standalone === true ||
-    ["standalone", "minimal-ui", "fullscreen"].some((m) => matchMedia("(display-mode: " + m + ")").matches);
-  if (location.search) history.replaceState(null, "", location.pathname);
-  if (app) {
-    document.getElementById("tipp").hidden = true;
-    document.getElementById("uzenet").textContent = "Megnyitás folyamatban…";
-    location.replace("https://claude.ai/artifact/1HWVvuNCMLovELRaegBgSB");
+(() => {
+  const A = window.ARFIGYELO || { jaratok: [], kuszob: 20000 };
+  const $ = (id) => document.getElementById(id);
+  const ft = (n) => n.toLocaleString("hu-HU").replace(/ /g, " ") + " Ft";
+  const HONAP = ["jan.","febr.","márc.","ápr.","máj.","jún.","júl.","aug.","szept.","okt.","nov.","dec."];
+  const NAP = ["V","H","K","Sze","Cs","P","Szo"];
+  const datum = (s) => { const d = new Date(s + "T12:00:00"); return `${HONAP[d.getMonth()]} ${d.getDate()}. (${NAP[d.getDay()]})`; };
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+
+  let mod = "varos", rendez = { kulcs: "ar", irany: 1 };
+
+  // Posztba választott városok: IATA-kód → a kártyán látott járat (sorrend = kijelölés sorrendje)
+  const poszt = new Map((() => { try { return JSON.parse(localStorage.getItem("arfigyeloPoszt") || "[]"); } catch { return []; } })()
+    .map((j) => [j.cel, A.jaratok.find((x) => x.cel === j.cel && x.indulas === j.indulas && x.vissza === j.vissza) || j]));
+  const posztMent = () => { try { localStorage.setItem("arfigyeloPoszt", JSON.stringify([...poszt.values()])); } catch {} };
+
+  // Mentett beállítások (csak kényelmi, hiba esetén alapértékek)
+  const mentett = (() => { try { return JSON.parse(localStorage.getItem("arfigyelo") || "{}"); } catch { return {}; } })();
+  const ment = () => { try { localStorage.setItem("arfigyelo", JSON.stringify({
+    kuszob: +$("kuszob").value, csakKalauz: $("csakKalauz").checked, csakKozvetlen: $("csakKozvetlen").checked,
+    csakAlatt: $("csakAlatt").checked, mod })); } catch {} };
+
+  $("kuszob").value = mentett.kuszob || A.kuszob;
+  if (mentett.csakKalauz != null) $("csakKalauz").checked = mentett.csakKalauz;
+  if (mentett.csakKozvetlen != null) $("csakKozvetlen").checked = mentett.csakKozvetlen;
+  if (mentett.csakAlatt != null) $("csakAlatt").checked = mentett.csakAlatt;
+  if (mentett.mod) mod = mentett.mod;
+
+  $("mintaJel").hidden = !A.minta;
+  $("mintaFigy").hidden = !A.minta;
+  if (A.frissitve) {
+    const f = new Date(A.frissitve);
+    $("frissitve").textContent = "Frissítve: " + f.toLocaleString("hu-HU", { dateStyle: "medium", timeStyle: "short" });
   }
+
+  const honapok = [...new Set(A.jaratok.map((j) => j.indulas.slice(0, 7)))].sort();
+  for (const h of honapok) {
+    const [y, m] = h.split("-");
+    $("honap").insertAdjacentHTML("beforeend", `<option value="${h}">${y}. ${HONAP[+m - 1]}</option>`);
+  }
+
+  function szurt() {
+    const k = +$("kuszob").value, q = $("kereso").value.trim().toLowerCase(), h = $("honap").value;
+    return A.jaratok.filter((j) =>
+      (!$("csakAlatt").checked || j.ar < k) &&
+      (!$("csakKalauz").checked || j.kalauz) &&
+      (!$("csakKozvetlen").checked || j.atszallas === 0) &&
+      (!h || j.indulas.startsWith(h)) &&
+      (!q || (j.varos + " " + j.orszag + " " + j.cel).toLowerCase().includes(q)));
+  }
+
+  function varosonkent(lista) {
+    const m = new Map();
+    for (const j of lista) { const r = m.get(j.cel); if (!r || j.ar < r.ar) m.set(j.cel, j); }
+    return [...m.values()].sort((a, b) => (b.kalauz - a.kalauz) || (a.ar - b.ar));
+  }
+
+  function kpik() {
+    const k = +$("kuszob").value;
+    const alatt = varosonkent(A.jaratok.filter((j) => j.ar < k));
+    $("kAlatt").textContent = alatt.length;
+    const l = A.jaratok.reduce((a, j) => (!a || j.ar < a.ar ? j : a), null);
+    $("kLegolcsobb").textContent = l ? ft(l.ar) : "–";
+    $("kLegolcsobbHol").textContent = l ? `legolcsóbb: ${l.varos}` : "legolcsóbb oda-vissza";
+    const lk = A.jaratok.filter((j) => j.kalauz).reduce((a, j) => (!a || j.ar < a.ar ? j : a), null);
+    $("kKalauz").textContent = lk ? ft(lk.ar) : "–";
+    $("kKalauzHol").textContent = lk ? `legolcsóbb kalauzos: ${lk.varos}` : "legolcsóbb kalauzos város";
+    $("kOssz").textContent = A.jaratok.length;
+  }
+
+  function kartya(j, k) {
+    const ut = j.atszallas ? `${j.atszallas} átszállás` : "közvetlen";
+    return `<article class="k${j.kalauz ? " kal" : ""}${poszt.has(j.cel) ? " valasztott" : ""}">
+      <div class="fej"><h3>${esc(j.varos)}</h3><span class="orsz">${esc(j.orszag)}</span></div>
+      <div class="ar${j.ar < k ? " jo" : ""}">${ft(j.ar)}</div>
+      <div class="meta">${datum(j.indulas)} → ${datum(j.vissza)} · ${j.napok} nap · ${ut}</div>
+      <div>${j.kalauz ? '<span class="cimke kalauz">Ide van kalauzunk</span> ' : ""}${j.ar < k ? '<span class="cimke alatt">küszöb alatt</span>' : ""}</div>
+      ${j.link ? `<a href="${esc(j.link)}" target="_blank" rel="noopener">Megnézem →</a>` : ""}
+      <label class="posztba"><input type="checkbox" data-poszt="${esc(j.cel)}"${poszt.has(j.cel) ? " checked" : ""}> Posztba</label>
+    </article>`;
+  }
+
+  const OSZLOP = [["varos","Város"],["ar","Ár"],["indulas","Indulás"],["vissza","Vissza"],["napok","Nap"],["atszallas","Átsz."],["legitarsasag","Légitárs."]];
+
+  function tabla(lista, k) {
+    const { kulcs, irany } = rendez;
+    lista = [...lista].sort((a, b) => (a[kulcs] > b[kulcs] ? 1 : a[kulcs] < b[kulcs] ? -1 : 0) * irany);
+    const fej = OSZLOP.map(([c, n]) => `<th data-k="${c}">${n}${c === kulcs ? (irany > 0 ? " ▲" : " ▼") : ""}</th>`).join("") + "<th></th>";
+    const sorok = lista.map((j) => `<tr class="${j.kalauz ? "kal" : ""}">
+      <td>${j.kalauz ? "⭐ " : ""}${esc(j.varos)}</td>
+      <td class="num"${j.ar < k ? ' style="color:var(--good);font-weight:700"' : ""}>${ft(j.ar)}</td>
+      <td class="num">${datum(j.indulas)}</td><td class="num">${datum(j.vissza)}</td>
+      <td class="num">${j.napok}</td><td class="num">${j.atszallas || "–"}</td><td>${esc(j.legitarsasag || "")}</td>
+      <td>${j.link ? `<a href="${esc(j.link)}" target="_blank" rel="noopener">→</a>` : ""}</td></tr>`).join("");
+    return `<div class="tablawrap"><table><thead><tr>${fej}</tr></thead><tbody>${sorok}</tbody></table></div>`;
+  }
+
+  function rajzol() {
+    const k = +$("kuszob").value;
+    $("kuszobKi").textContent = ft(k);
+    $("nVaros").setAttribute("aria-pressed", mod === "varos");
+    $("nMind").setAttribute("aria-pressed", mod === "mind");
+    kpik();
+    const lista = szurt();
+    if (!lista.length) { $("lista").innerHTML = '<div class="ures">Nincs a szűrőknek megfelelő járat.</div>'; posztSav(); return; }
+    $("lista").innerHTML = mod === "varos"
+      ? `<div class="kartyak">${varosonkent(lista).map((j) => kartya(j, k)).join("")}</div>`
+      : tabla(lista, k);
+    ment();
+    posztSav();
+  }
+
+  function posztSav() {
+    $("posztSav").hidden = poszt.size === 0;
+    $("posztDb").textContent = poszt.size;
+    $("posztNevek").textContent = [...poszt.values()].map((j) => j.varos).join(", ");
+  }
+
+  function posztCsomag() {
+    const lista = [...poszt.values()];
+    const ma = new Date(A.frissitve || Date.now()).toLocaleDateString("hu-HU", { dateStyle: "long" });
+    const kal = lista.filter((j) => j.kalauz).map((j) => j.varos);
+    const sor = [];
+    sor.push("ÚTIKÉSZ – OLCSÓ JÁRATOK BUDAPESTRŐL · lapozós poszt (Instagram + TikTok)");
+    sor.push(`Árak dátuma: ${ma}${A.minta ? " · MINTAADAT, NEM KÖZÖLHETŐ" : ""}`);
+    sor.push("");
+    sor.push("Formátum: Canva lapozós, Instagram 1080×1350 (4:5), TikTok-fotókarusszel 1080×1920 (9:16).");
+    sor.push("Városonként 1 dia: a városról 3–4 fotós kollázs, rajta nagyban az ár, alatta az oda és a vissza indulás dátuma.");
+    sor.push("Arculat: papír #fbf5e9, sötétzöld #0d3520, arany #a17d3b; címek talpas betűvel, szöveg Figtree. Útikész-logó minden dián.");
+    sor.push("Fotó: saját vagy jogtiszta (Wikimedia Commons, Unsplash, Pexels), a forrást a leírásba írd.");
+    sor.push("");
+    sor.push("1. dia – borító");
+    sor.push(`  „Budapestről oda-vissza, már ${ft(Math.min(...lista.map((j) => j.ar)))}-tól” · ${lista.length} úti cél · lapozz →`);
+    lista.forEach((j, i) => {
+      sor.push("");
+      sor.push(`${i + 2}. dia – ${j.varos} (${j.orszag})${j.kalauz ? " · ⭐ van hozzá Útikész-kalauz" : ""}`);
+      sor.push(`  Ár: ${ft(j.ar)} oda-vissza`);
+      sor.push(`  Oda: ${datum(j.indulas)}  ·  Vissza: ${datum(j.vissza)}  (${j.napok} nap, ${j.atszallas ? j.atszallas + " átszállás" : "közvetlen"})`);
+      sor.push(`  Kollázs: 3–4 jellegzetes fotó – ${j.varos}`);
+      if (j.link) sor.push(`  Ellenőrzés: ${j.link}`);
+    });
+    sor.push("");
+    sor.push(`${lista.length + 2}. dia – zárás`);
+    sor.push(kal.length
+      ? `  „${kal.join(", ")}: ide kész Útikész-kalauzunk van. Link a bióban.” + Mentsd el, küldd el annak, akivel mennél!`
+      : "  „Mentsd el, és küldd el annak, akivel mennél!” + Kövess, naponta figyeljük az árakat.");
+    sor.push("");
+    sor.push("Minden dia alján apró betűvel: „Ár a közzétételkor, változhat. Foglalás előtt ellenőrizd.”");
+    sor.push("");
+    sor.push("Leírás-javaslat:");
+    sor.push(`  Olcsó oda-vissza járatok Budapestről: ${lista.map((j) => `${j.varos} ${ft(j.ar)}`).join(", ")}. Melyikre mennél? 👇`);
+    sor.push("  Ár a közzétételkor, változhat.");
+    sor.push("  #olcsórepülőjegy #utazás #budapest #citybreak #utikesz");
+    return sor.join("\n");
+  }
+
+  $("lista").addEventListener("change", (e) => {
+    const cb = e.target.closest("input[data-poszt]"); if (!cb) return;
+    const cel = cb.dataset.poszt;
+    if (cb.checked) poszt.set(cel, varosonkent(szurt()).find((j) => j.cel === cel)); else poszt.delete(cel);
+    cb.closest(".k").classList.toggle("valasztott", cb.checked);
+    posztMent(); posztSav();
+  });
+  $("posztTorol").onclick = () => { poszt.clear(); posztMent(); rajzol(); };
+  $("posztMasol").onclick = async () => {
+    const szoveg = posztCsomag(), gomb = $("posztMasol");
+    try { await navigator.clipboard.writeText(szoveg); gomb.textContent = "Másolva ✓"; }
+    catch { window.prompt("Másold ki (Ctrl+C):", szoveg); }
+    setTimeout(() => { gomb.textContent = "Poszt-csomag másolása"; }, 2000);
+  };
+  $("lista").addEventListener("click", (e) => {
+    const th = e.target.closest("th[data-k]"); if (!th) return;
+    const c = th.dataset.k;
+    rendez = { kulcs: c, irany: rendez.kulcs === c ? -rendez.irany : 1 };
+    rajzol();
+  });
+  for (const id of ["kuszob","csakAlatt","csakKalauz","csakKozvetlen","honap","kereso"]) $(id).addEventListener("input", rajzol);
+  $("nVaros").onclick = () => { mod = "varos"; rajzol(); };
+  $("nMind").onclick = () => { mod = "mind"; rajzol(); };
+  rajzol();
+})();
 </script>
 </body>
 </html>

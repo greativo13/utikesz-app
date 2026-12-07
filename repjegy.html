@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Repjegy-tipp készítő – Útikész</title>
+<meta name="theme-color" content="#0d3520">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Repjegy-tipp">
+<link rel="icon" href="./site-utikesz-logo.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon-muhely.png">
+<link rel="manifest" href="./manifest-repjegy.webmanifest">
+<style>
+@font-face{font-family:Figtree;src:url("./site-Figtree-Regular.ttf");font-weight:400}
+@font-face{font-family:Figtree;src:url("./site-Figtree-SemiBold.ttf");font-weight:600 800}
+@font-face{font-family:"Source Serif 4";src:url("./site-SourceSerif4-Regular.ttf")}
+:root{--zold:#0d3520;--oliva:#203e32;--krem:#fbf5e9;--krem2:#f6f3ea;--arany:#a17d3b;--bezs:#b9b49a;--piros:#9b2c2c;
+  --sans:Figtree,"Segoe UI",system-ui,sans-serif;--serif:"Source Serif 4",Georgia,serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:var(--sans);background:var(--krem2);color:var(--oliva);font-size:16px}
+header{background:var(--zold);color:var(--krem);padding:16px 22px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+header h1{margin:0;font-family:var(--serif);font-weight:600;font-size:26px}
+header span{color:var(--bezs);font-size:14px}
+main{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:22px;padding:22px;max-width:1400px;margin:0 auto}
+@media (max-width:900px){main{grid-template-columns:1fr;padding:14px}}
+.lap{background:#fff;border:1px solid #e4dfd2;border-radius:12px;padding:18px}
+h2{margin:0 0 12px;font-family:var(--serif);font-weight:600;font-size:21px;color:var(--zold)}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+label small{font-weight:400;color:#6b7a71}
+input{width:100%;padding:11px 10px;border:1px solid #cfc8b6;border-radius:8px;font:inherit;color:inherit;background:#fff;min-height:44px}
+input:focus{outline:2px solid var(--arany);outline-offset:0;border-color:var(--arany)}
+.ket{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+details{margin-top:14px;border-top:1px solid #eee;padding-top:10px}
+summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--arany);padding:6px 0}
+.pipa{display:flex;gap:10px;align-items:center;font-weight:400;margin-top:12px}
+.pipa input{width:22px;min-height:22px}
+button,.gomb{font:inherit;font-weight:700;border:0;border-radius:8px;padding:12px 16px;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.fo{background:var(--zold);color:var(--krem);width:100%;margin-top:18px;font-size:17px}
+.fo:disabled{opacity:.6;cursor:wait}
+.masod{background:var(--krem);color:var(--zold);border:1px solid #d9d2bf;padding:8px 14px;font-size:14px}
+.hiba{background:#fbeaea;color:var(--piros);border:1px solid #efc9c9;border-radius:8px;padding:10px 12px;margin-top:14px;white-space:pre-wrap}
+.figy{background:#fdf6e6;border:1px solid #ecdcb4;border-radius:8px;padding:10px 12px;font-size:14px;margin-top:14px;line-height:1.45}
+.ures{color:#6b7a71;text-align:center;padding:60px 20px}
+.kepek{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.kepek figure{margin:0;flex:1 1 240px;max-width:360px}
+.kepek img{width:100%;border-radius:8px;border:1px solid #ddd;display:block;background:var(--zold)}
+.kepek figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:14px;font-weight:600;flex-wrap:wrap}
+.sav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.sav h2{margin:0}
+.szovegek{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:20px}
+.szoveg{border:1px solid #e4dfd2;border-radius:10px;padding:12px;background:var(--krem)}
+.szoveg .fej{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.szoveg b{font-size:12px;letter-spacing:.5px}
+.szoveg textarea{width:100%;height:300px;font:inherit;font-size:14px;line-height:1.45;resize:vertical;background:#fff;border:1px solid #cfc8b6;border-radius:8px;padding:8px}
+.toltes{display:inline-block;width:14px;height:14px;border:2px solid var(--krem);border-top-color:transparent;border-radius:50%;animation:p 1s linear infinite;vertical-align:-2px;margin-right:8px}
+@keyframes p{to{transform:rotate(360deg)}}
+#keret{position:fixed;left:-20000px;top:0;width:1080px;height:1350px;border:0;visibility:hidden}
+</style>
+</head>
+<body>
+<header>
+  <h1>Repjegy-tipp készítő</h1>
+  <span>Poszt (1080×1350), story (1080×1920) és posztszöveg Instagramra, TikTokra, Facebookra. Telefonon, tableten és gépen is működik.</span>
+</header>
+<main>
+  <section class="lap">
+    <h2>A járat adatai</h2>
+    <form id="urlap" autocomplete="off">
+      <label for="varos">Város (ahová repülsz)</label>
+      <input id="varos" required placeholder="pl. Barcelona">
+      <div class="ket">
+        <div><label for="odaNap">Odaút napja</label><input id="odaNap" type="date" required></div>
+        <div><label for="odaIdo">Indulás <small>(nem kötelező)</small></label><input id="odaIdo" type="time"></div>
+      </div>
+      <div class="ket">
+        <div><label for="visszaNap">Visszaút napja <small>(egy iránynál üres)</small></label><input id="visszaNap" type="date"></div>
+        <div><label for="visszaIdo">Indulás vissza</label><input id="visszaIdo" type="time"></div>
+      </div>
+      <div class="ket">
+        <div><label for="ar">Ár, fejenként (Ft)</label><input id="ar" required inputmode="numeric" placeholder="19990"></div>
+        <div>
+          <label for="legitarsasag">Légitársaság</label>
+          <input id="legitarsasag" required list="tarsasagok" placeholder="Wizz Air">
+          <datalist id="tarsasagok"><option>Wizz Air</option><option>Ryanair</option><option>easyJet</option><option>Lufthansa</option><option>LOT</option><option>Austrian</option><option>Turkish Airlines</option></datalist>
+        </div>
+      </div>
+      <label for="forras">Honnan van az ár? <small>(csak ha tudod, pl. „Wizz Air honlapja”)</small></label>
+      <input id="forras">
+      <details>
+        <summary>További beállítások</summary>
+        <label for="megj">Megjegyzés a képre <small>(pl. „csak kézipoggyász”)</small></label>
+        <input id="megj">
+        <label for="kerdes">Záró kérdés a szövegben</label>
+        <input id="kerdes" placeholder="Te mennél ilyen időpontban?">
+        <div class="ket">
+          <div><label for="kod">Reptér kódja <small>(több reptérnél)</small></label><input id="kod" placeholder="pl. FCO" maxlength="3"></div>
+          <div><label for="arfelirat">Ár felirata</label><input id="arfelirat" placeholder="oda-vissza"></div>
+        </div>
+        <div class="ket">
+          <div><label for="honnan">Indulás innen</label><input id="honnan" placeholder="Budapest"></div>
+          <div><label for="nap">Posztolás napja</label><input id="nap" type="date"></div>
+        </div>
+        <label class="pipa"><input id="nincsMotivum" type="checkbox"> Rajzos motívum nélkül (Krakkó, Málta, Athén, Róma)</label>
+      </details>
+      <button class="fo" id="gomb" type="submit">Kép és szöveg elkészítése</button>
+      <div id="hiba" class="hiba" hidden></div>
+      <div class="figy">Posztolás előtt nézd meg újra az árat a légitársaság oldalán, és ments róla képernyőképet. A szöveg a posztolás napjához köti az árat.</div>
+    </form>
+  </section>
+
+  <section class="lap" id="eredmeny">
+    <div class="ures" id="ures">Töltsd ki az adatokat, és itt jelenik meg a poszt, a story és a három szöveg.</div>
+    <div id="kesz" hidden>
+      <div class="sav">
+        <h2 id="cim"></h2>
+        <button class="masod" id="megoszt" type="button" hidden>Mindkét kép megosztása</button>
+      </div>
+      <div class="kepek">
+        <figure><img id="kepPoszt" alt="Poszt"><figcaption>Poszt (1080×1350) <a class="gomb masod" id="lePoszt" download>Kép mentése</a></figcaption></figure>
+        <figure><img id="kepStory" alt="Story"><figcaption>Story, TikTok (1080×1920) <a class="gomb masod" id="leStory" download>Kép mentése</a></figcaption></figure>
+      </div>
+      <div class="szovegek" id="szovegek"></div>
+    </div>
+  </section>
+</main>
+
+<iframe id="keret" title="sablon" aria-hidden="true" tabindex="-1"></iframe>
+
+<!-- A kép sablonja (ugyanaz, mint a gépi Repjegy-tipp készítőé) -->
+<template id="sablonCss"><style>
+:root,.d{--zold:#0d3520;--oliva:#203e32;--krem:#fbf5e9;--krem2:#f6f3ea;--arany:#a17d3b;--bezs:#b9b49a;
+  --sans:Figtree,FigtreeL,sans-serif;--serif:"Source Serif 4",SerifL,Georgia,serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#0d3520}
+.d{position:relative;overflow:hidden;width:1080px;height:1350px;padding:110px 100px 90px;
+  display:flex;flex-direction:column;font-family:var(--sans);background:var(--zold);color:var(--krem)}
+.motivum{position:absolute;right:-40px;top:70px;width:470px;opacity:.13;pointer-events:none}
+.d>*:not(.foto):not(.motivum){position:relative}
+.felso{font-size:30px;letter-spacing:6px;text-transform:uppercase;font-weight:700;color:var(--bezs)}
+.vonal{width:110px;height:4px;background:var(--arany);margin-top:28px}
+.alcim{margin-top:44px;font-family:var(--serif);font-style:italic;font-size:36px;color:var(--bezs)}
+h1{font-family:var(--serif);font-weight:600;font-size:190px;line-height:1;letter-spacing:-2px;
+  margin-top:6px;white-space:nowrap;width:100%;color:var(--krem)}
+.kartya{margin-top:56px;background:var(--krem);color:var(--zold);border-radius:28px;position:relative}
+.kartya .resz{padding:40px 52px}
+.utvonal{display:flex;align-items:center;gap:26px;padding-bottom:0!important}
+.kod{font-family:var(--serif);font-weight:600;font-size:64px;line-height:1;letter-spacing:2px}
+.kod small{display:block;font-family:var(--sans);font-size:22px;font-weight:500;letter-spacing:0;color:var(--oliva);margin-top:8px}
+.kod.jobb{text-align:right}
+.ivv{flex:1;height:70px}
+.idok{display:flex;gap:40px}
+.idok>div{flex:1}
+.cimke{font-size:24px;letter-spacing:5px;text-transform:uppercase;font-weight:800;color:var(--arany)}
+.datum{font-family:var(--serif);font-weight:600;font-size:64px;line-height:1.05;margin-top:10px}
+.nap{font-size:30px;color:var(--oliva);margin-top:8px;font-weight:500}
+.perf{position:relative;height:0;border-top:3px dashed rgba(13,53,32,.28);margin:0 40px}
+.perf::before,.perf::after{content:"";position:absolute;top:-22px;width:42px;height:42px;border-radius:50%;background:var(--zold)}
+.perf::before{left:-62px}.perf::after{right:-62px}
+.arsor{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.ar{font-family:var(--serif);font-weight:600;font-size:116px;line-height:.95;letter-spacing:-1px;white-space:nowrap}
+.arinfo{text-align:right;font-size:28px;line-height:1.35;color:var(--oliva);font-weight:500;padding-bottom:6px}
+.arinfo b{display:block;font-weight:800;color:var(--zold)}
+.megj{margin-top:18px;font-size:26px;color:var(--oliva)}
+.jogi{margin-top:30px;font-size:22px;line-height:1.4;color:var(--bezs)}
+.lab{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:2px solid rgba(185,180,154,.5);
+  padding-top:30px;font-family:var(--serif);font-style:italic;font-size:30px;color:var(--krem)}
+.lab img{width:150px;margin:-36px 0 -36px -24px}
+.d.story{height:1920px;padding:250px 140px 440px 100px}
+.d.story .fej{margin-top:auto}
+.d.story .kartya{margin-top:70px}
+</style></template>
+
+<template id="sablonHtml">
+<div class="d" id="d">
+  <div class="fej">
+    <div class="felso" id="felso"></div>
+    <div class="vonal"></div>
+    <div class="alcim" id="alcim"></div>
+    <h1 id="hova"></h1>
+  </div>
+  <div class="kartya">
+    <div class="resz utvonal" id="utvonal">
+      <div class="kod"><span id="kod1"></span><small id="nev1"></small></div>
+      <svg class="ivv" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M6 60 Q200 -14 394 60" fill="none" stroke="#a17d3b" stroke-width="3" stroke-dasharray="10 9" vector-effect="non-scaling-stroke"/>
+        <circle cx="6" cy="60" r="6" fill="#a17d3b"/><circle cx="394" cy="60" r="6" fill="#a17d3b"/>
+        <rect x="178" y="5" width="44" height="44" fill="#fbf5e9"/>
+        <g transform="rotate(90 200 22)"><svg x="180" y="2" width="40" height="40" viewBox="0 0 24 24"><path fill="#0d3520" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></g>
+      </svg>
+      <div class="kod jobb"><span id="kod2"></span><small id="nev2"></small></div>
+    </div>
+    <div class="resz idok">
+      <div><div class="cimke">Oda</div><div class="datum" id="odaDatum"></div><div class="nap" id="odaNapK"></div></div>
+      <div id="visszaBlokk"><div class="cimke">Vissza</div><div class="datum" id="visszaDatum"></div><div class="nap" id="visszaNapK"></div></div>
+    </div>
+    <div class="perf"></div>
+    <div class="resz">
+      <div class="arsor"><div class="ar" id="arK"></div><div class="arinfo" id="arinfo"></div></div>
+      <div class="megj" id="megjK"></div>
+    </div>
+  </div>
+  <div class="jogi" id="jogi"></div>
+  <div class="lab"><img id="logo" alt="Útikész"><span>A te utazásod. A te tempód.</span></div>
+</div>
+</template>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const MEZOK = ["varos", "odaNap", "odaIdo", "visszaNap", "visszaIdo", "ar", "legitarsasag", "forras", "megj", "kerdes", "kod", "arfelirat", "honnan", "nap"];
+
+// ---- magyar dátum ----
+const HONAP = ["jan.", "febr.", "márc.", "ápr.", "máj.", "jún.", "júl.", "aug.", "szept.", "okt.", "nov.", "dec."];
+const NAP = ["vasárnap", "hétfő", "kedd", "szerda", "csütörtök", "péntek", "szombat"];
+function idopont(datum, ido) {
+  const m = String(datum || "").match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (!m) throw new Error("Hiányzik vagy hibás a dátum.");
+  const [, e, h, n] = m;
+  const dt = new Date(Date.UTC(+e, +h - 1, +n));
+  const i = String(ido || "").match(/^(\d{1,2}):(\d{2})/);
+  return { nyers: dt, datum: `${HONAP[+h - 1]} ${+n}.`, nap: NAP[dt.getUTCDay()], ido: i ? `${+i[1]}:${i[2]}` : "" };
+}
+const slug = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+// csak egyreptéres városok; több reptérnél (Róma, Milánó, London, Párizs, Varsó, Velence, Brüsszel…) kód kell
+const IATA = {
+  budapest: "BUD", debrecen: "DEB",
+  barcelona: "BCN", athen: "ATH", krakko: "KRK", malta: "MLA", lisszabon: "LIS", madrid: "MAD", becs: "VIE",
+  amszterdam: "AMS", berlin: "BER", praga: "PRG", napoly: "NAP", nizza: "NCE", porto: "OPO", valencia: "VLC",
+  malaga: "AGP", dubrovnik: "DBV", split: "SPU", koppenhaga: "CPH", dublin: "DUB", edinburgh: "EDI",
+  "tel-aviv": "TLV", bari: "BRI", catania: "CTA", palermo: "PMO", larnaka: "LCA", szofia: "SOF", zagrab: "ZAG",
+  ljubljana: "LJU", lyon: "LYS", marseille: "MRS", bologna: "BLQ", firenze: "FLR", pisa: "PSA", genf: "GVA",
+  zurich: "ZRH", munchen: "MUC", hamburg: "HAM", eindhoven: "EIN", helsinki: "HEL", riga: "RIX", tallinn: "TLL",
+  vilnius: "VNO", antalya: "AYT", hurghada: "HRG", tirana: "TIA", podgorica: "TGD", szaloniki: "SKG",
+  korfu: "CFU", rodosz: "RHO", marrakes: "RAK",
+};
+const ROL = { budapest: "Budapestről", debrecen: "Debrecenből", becs: "Bécsből", pozsony: "Pozsonyból" };
+const MOTIVUM = { athen: "athen/01-parthenon.png", krakko: "krakko/01-maria-templom.png", malta: "malta/01-gallarija.png", roma: "roma/01-colosseum.png" };
+const GO = { krakko: "krakkói", malta: "máltai", athen: "athéni" };
+
+function ma() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+// ---- adatok az űrlapból ----
+function adatok(f) {
+  const varos = f.varos.trim();
+  if (!varos) throw new Error("Írd be a várost.");
+  const oda = idopont(f.odaNap, f.odaIdo);
+  const vissza = f.visszaNap ? idopont(f.visszaNap, f.visszaIdo) : null;
+  if (vissza && vissza.nyers < oda.nyers) throw new Error("A visszaút korábbi, mint az odaút.");
+  const ejszakak = vissza ? Math.round((vissza.nyers - oda.nyers) / 86400000) : 0;
+  const posztNap = idopont(f.nap || ma());
+  const honnan = f.honnan.trim() || "Budapest";
+  const hovaKod = f.kod.trim() ? f.kod.trim().toUpperCase() : IATA[slug(varos)] || "";
+  const honnanKod = IATA[slug(honnan)] || "";
+  const indulas = ROL[slug(honnan)] || `Indulás: ${honnan}`;
+  const irany = vissza ? "oda-vissza" : "egy irány";
+  const arSzam = Number(String(f.ar).replace(/[^\d]/g, ""));
+  if (!arSzam) throw new Error("Nem értem az árat. Csak számot írj, pl. 19990.");
+  const ar = arSzam.toLocaleString("hu-HU").replace(/\s/g, " ") + " Ft";
+  const arfelirat = f.arfelirat.trim() || irany;
+  const legitarsasag = f.legitarsasag.trim();
+  if (!legitarsasag) throw new Error("Írd be a légitársaságot.");
+  const forras = f.forras.trim();
+  const motivum = !f.nincsMotivum && MOTIVUM[slug(varos)] ? "./motivumok/" + MOTIVUM[slug(varos)] : "";
+  return {
+    varos, honnan, oda, vissza, ejszakak, posztNap, ar, arfeliratNyers: arfelirat, legitarsasag, forras,
+    kerdes: f.kerdes.trim(), megj: f.megj.trim(), napStr: f.nap || ma(),
+    lap: {
+      felso: `Repjegy-tipp · ${posztNap.datum}`,
+      alcim: `${indulas} · ${irany}`,
+      honnan, hova: varos, honnanKod, hovaKod,
+      oda, vissza, ar, arfelirat: `${arfelirat}, fejenként`,
+      ejszaka: ejszakak ? `${ejszakak} éjszaka` : "",
+      legitarsasag, forras, forrasNap: posztNap.datum, megj: f.megj.trim(), motivum,
+    },
+  };
+}
+
+// ---- posztszöveg platformonként ----
+function szovegek(a) {
+  const hashVaros = "#" + a.varos.toLowerCase().replace(/[\s-]+/g, "");
+  const goMelleknev = GO[slug(a.varos)];
+  const PLATFORM = [
+    { cim: "INSTAGRAM", tipp: "Poszt a hírfolyamba, Story a storyba", link: "utikesz.hu (link a bióban).", hash: `#repjegy #utazásitippek #utazástervezés ${hashVaros} #útikész` },
+    { cim: "TIKTOK", tipp: "Story-kép, fotós bejegyzésként, zenével", link: "utikesz.hu.", hash: `#repjegy #utazásitippek ${hashVaros} #útikész` },
+    { cim: "FACEBOOK", tipp: "Poszt a hírfolyamba, Story a storyba", link: "https://utikesz.hu", hash: `#repjegy ${hashVaros}` },
+  ];
+  return PLATFORM.map((p) => {
+    const s = [];
+    s.push(`Repjegy-tipp: ${a.honnan} – ${a.varos}, ${a.ar}/fő ✈️`, "");
+    s.push(`Oda: ${a.oda.datum}, ${a.oda.nap}${a.oda.ido ? " " + a.oda.ido : ""}`);
+    if (a.vissza) s.push(`Vissza: ${a.vissza.datum}, ${a.vissza.nap}${a.vissza.ido ? " " + a.vissza.ido : ""}`);
+    s.push(`Ár: ${a.ar}/fő, ${a.arfeliratNyers}${a.ejszakak ? ` (${a.ejszakak} éjszaka)` : ""}`);
+    s.push(`Légitársaság: ${a.legitarsasag}`);
+    if (a.megj) s.push(a.megj.charAt(0).toUpperCase() + a.megj.slice(1));
+    if (a.forras) s.push(`Forrás: ${a.forras}, ${a.posztNap.datum}`);
+    s.push("");
+    s.push(`Az ár a posztolás pillanatában (${a.posztNap.datum}) volt érvényes, a légitársaság bármikor módosíthatja. Foglalás előtt nézd meg, mit tartalmaz: kézipoggyász, feladott bőrönd, ülőhely.`);
+    s.push("");
+    s.push("Az Útikész nem árusít és nem foglal repülőjegyet. " + (goMelleknev
+      ? `Ha mész, a ${goMelleknev} kalauz segít összerakni a napokat. A kalauzt a honlapon rendelheted meg: ${p.link}`
+      : `Ha szeretnéd, összerakom neked ennek az útnak a tervét: egyedi útiterv 14 990 Ft-tól, ${p.link}`));
+    s.push("");
+    s.push(a.kerdes || "Te mennél ilyen időpontban?");
+    s.push("");
+    s.push(p.hash);
+    return { cim: p.cim, tipp: p.tipp, szoveg: s.join("\n") };
+  });
+}
+
+// ---- betűk és képek beágyazása (a kép a böngészőben készül) ----
+const GF = "https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=block";
+const dataUrl = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(url); return r.blob(); })
+  .then((b) => new Promise((ok, nem) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = nem; fr.readAsDataURL(b); }));
+let betuIgeret = null;
+function betuk() {
+  if (betuIgeret) return betuIgeret;
+  betuIgeret = (async () => {
+    // helyi tartalék mindig benne van, a Google Fonts csak ha elérhető
+    const [r, sb, sr] = await Promise.all(["./site-Figtree-Regular.ttf", "./site-Figtree-SemiBold.ttf", "./site-SourceSerif4-Regular.ttf"].map(dataUrl));
+    let css = `@font-face{font-family:"FigtreeL";src:url(${r});font-weight:400}
+@font-face{font-family:"FigtreeL";src:url(${sb});font-weight:500 800}
+@font-face{font-family:"SerifL";src:url(${sr})}\n`;
+    try {
+      const gcss = await fetch(GF).then((x) => x.text());
+      let kell = gcss.split(/(?=\/\*)/).filter((b) => /^\/\* (latin|latin-ext) \*\//.test(b)).join("");
+      const urlek = [...new Set([...kell.matchAll(/url\((https:[^)]+)\)/g)].map((m) => m[1]))];
+      const du = await Promise.all(urlek.map(dataUrl));
+      urlek.forEach((u, i) => { kell = kell.split(u).join(du[i]); });
+      css += kell;
+    } catch (e) { console.warn("Google Fonts nem érhető el, a helyi betűk mennek", e); }
+    return css;
+  })();
+  return betuIgeret;
+}
+const kepCache = {};
+const kepData = (u) => (kepCache[u] ||= dataUrl(u));
+
+// ---- a sablon kitöltése egy rejtett keretben, aztán SVG → canvas → PNG ----
+const keret = $("keret");
+async function rajzol(lap, mod) {
+  const H = mod === "story" ? 1920 : 1350;
+  const fontCss = await betuk();
+  const css = fontCss + $("sablonCss").content.querySelector("style").textContent;
+  keret.style.height = H + "px";
+  await new Promise((ok) => { keret.onload = ok; keret.srcdoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${$("sablonHtml").innerHTML}</body></html>`; });
+  const doc = keret.contentDocument, q = (id) => doc.getElementById(id);
+  const d = q("d");
+  if (mod === "story") d.classList.add("story");
+  if (lap.motivum) {
+    const m = doc.createElement("img");
+    m.className = "motivum";
+    m.src = await kepData(lap.motivum);
+    d.prepend(m);
+  }
+  q("logo").src = await kepData("./site-utikesz-logo.png");
+  q("felso").textContent = lap.felso;
+  q("alcim").textContent = lap.alcim;
+  q("hova").textContent = lap.hova;
+  if (lap.honnanKod && lap.hovaKod) {
+    q("kod1").textContent = lap.honnanKod; q("nev1").textContent = lap.honnan;
+    q("kod2").textContent = lap.hovaKod; q("nev2").textContent = lap.hova;
+  } else q("utvonal").remove();
+  q("odaDatum").textContent = lap.oda.datum;
+  q("odaNapK").textContent = [lap.oda.nap, lap.oda.ido].filter(Boolean).join(" · ");
+  if (lap.vissza) {
+    q("visszaDatum").textContent = lap.vissza.datum;
+    q("visszaNapK").textContent = [lap.vissza.nap, lap.vissza.ido].filter(Boolean).join(" · ");
+  } else q("visszaBlokk").remove();
+  q("arK").textContent = lap.ar;
+  const info = [lap.arfelirat, lap.ejszaka, lap.legitarsasag].filter(Boolean);
+  info.forEach((t, i) => {
+    const el = doc.createElement(i === 0 ? "b" : "span");
+    el.textContent = t;
+    q("arinfo").appendChild(el);
+    if (i > 0 && i < info.length - 1) q("arinfo").appendChild(doc.createElement("br"));
+  });
+  if (lap.megj) q("megjK").textContent = lap.megj; else q("megjK").remove();
+  q("jogi").textContent = (lap.forras ? "Forrás: " + lap.forras + ", " + String(lap.forrasNap || "").replace(/\.?$/, ".") + " " : "") +
+    "Az ár a posztolás pillanatában érvényes, változhat. Az Útikész nem árusít repülőjegyet.";
+
+  await Promise.all([...doc.images].map((im) => im.complete ? 0 : new Promise((r) => (im.onload = im.onerror = r))));
+  await Promise.all(["400 30px Figtree", "800 30px Figtree", "500 30px Figtree", "600 60px 'Source Serif 4'", "italic 500 30px 'Source Serif 4'"].map((f) => doc.fonts.load(f).catch(() => 0)));
+  await doc.fonts.ready;
+
+  // a városnév kitölti a szélességet, az ár elfér az info mellett
+  const v = q("hova");
+  let s = mod === "story" ? 200 : 190;
+  v.style.fontSize = s + "px";
+  while (v.scrollWidth > v.clientWidth && s > 96) { s -= 2; v.style.fontSize = s + "px"; }
+  if (v.scrollWidth > v.clientWidth) { v.style.whiteSpace = "normal"; v.style.lineHeight = "1.02"; }
+  const arEl = q("arK"), sor = arEl.parentElement, inf = q("arinfo");
+  let a = 116;
+  while (arEl.scrollWidth + inf.scrollWidth + 30 > sor.clientWidth && a > 70) { a -= 2; arEl.style.fontSize = a + "px"; }
+
+  const xml = new XMLSerializer().serializeToString(d);
+  const stilus = css.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="${H}"><foreignObject x="0" y="0" width="1080" height="${H}"><div xmlns="http://www.w3.org/1999/xhtml" style="width:1080px;height:${H}px"><style>${stilus}</style>${xml}</div></foreignObject></svg>`;
+  const kep = new Image();
+  kep.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  await kep.decode().catch(() => new Promise((ok, nem) => { kep.onload = ok; kep.onerror = () => nem(new Error("A kép nem készült el.")); }));
+  const c = document.createElement("canvas");
+  c.width = 1080; c.height = H;
+  const ctx = c.getContext("2d");
+  // Safari néha elsőre betűk nélkül rajzol: kis várakozás, aztán újrarajzolás
+  ctx.drawImage(kep, 0, 0);
+  await new Promise((r) => setTimeout(r, 250));
+  ctx.clearRect(0, 0, 1080, H);
+  ctx.drawImage(kep, 0, 0);
+  return new Promise((ok, nem) => c.toBlob((b) => b ? ok(b) : nem(new Error("A PNG nem készült el.")), "image/png"));
+}
+
+// ---- felület ----
+function urlapAdat() {
+  const f = {};
+  MEZOK.forEach((k) => (f[k] = $(k).value || ""));
+  f.nincsMotivum = $("nincsMotivum").checked;
+  return f;
+}
+try {
+  const mentett = JSON.parse(localStorage.getItem("repjegy-urlap") || "null");
+  if (mentett) { MEZOK.forEach((k) => { if (mentett[k] && k !== "nap") $(k).value = mentett[k]; }); $("nincsMotivum").checked = !!mentett.nincsMotivum; }
+} catch {}
+
+let fajlok = [];
+const url = {};
+function masol(gomb, szoveg) {
+  const kesz = () => { const r = gomb.textContent; gomb.textContent = "Kimásolva ✓"; setTimeout(() => (gomb.textContent = r), 1600); };
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(szoveg).then(kesz, () => regi());
+  else regi();
+  function regi() { const t = gomb.closest(".szoveg").querySelector("textarea"); t.select(); document.execCommand("copy"); kesz(); }
+}
+
+$("urlap").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const gomb = $("gomb"), hiba = $("hiba");
+  hiba.hidden = true;
+  let a;
+  const f = urlapAdat();
+  try { a = adatok(f); } catch (err) { hiba.textContent = err.message; hiba.hidden = false; return; }
+  try { localStorage.setItem("repjegy-urlap", JSON.stringify(f)); } catch {}
+  gomb.disabled = true;
+  gomb.innerHTML = '<span class="toltes"></span>Készül a poszt és a story…';
+  try {
+    const poszt = await rajzol(a.lap, "poszt");
+    const story = await rajzol(a.lap, "story");
+    const alap = `${a.napStr} – ${a.varos}`.replace(/[\\/:*?"<>|]/g, "");
+    fajlok = [new File([poszt], `${alap} – Poszt.png`, { type: "image/png" }), new File([story], `${alap} – Story.png`, { type: "image/png" })];
+    for (const [k, b, el, le] of [["p", poszt, "kepPoszt", "lePoszt"], ["s", story, "kepStory", "leStory"]]) {
+      if (url[k]) URL.revokeObjectURL(url[k]);
+      url[k] = URL.createObjectURL(b);
+      $(el).src = url[k];
+      $(le).href = url[k];
+      $(le).download = fajlok[k === "p" ? 0 : 1].name;
+    }
+    $("megoszt").hidden = !(navigator.canShare && navigator.canShare({ files: fajlok }));
+    $("cim").textContent = `${a.honnan} – ${a.varos}, ${a.ar}`;
+    const doboz = $("szovegek");
+    doboz.innerHTML = "";
+    szovegek(a).forEach((p) => {
+      const el = document.createElement("div");
+      el.className = "szoveg";
+      el.innerHTML = `<div class="fej"><div><b></b><br><small></small></div><button class="masod" type="button">Szöveg másolása</button></div><textarea></textarea>`;
+      el.querySelector("b").textContent = p.cim;
+      el.querySelector("small").textContent = p.tipp;
+      el.querySelector("textarea").value = p.szoveg;
+      el.querySelector("button").onclick = (ev) => masol(ev.currentTarget, el.querySelector("textarea").value);
+      doboz.appendChild(el);
+    });
+    $("ures").hidden = true;
+    $("kesz").hidden = false;
+    if (matchMedia("(max-width:900px)").matches) $("eredmeny").scrollIntoView({ behavior: "smooth" });
+  } catch (err) {
+    console.error(err);
+    hiba.textContent = "Nem sikerült a képet elkészíteni: " + err.message + "\nPróbáld újra, vagy nyisd meg Chrome-ban vagy Safariban.";
+    hiba.hidden = false;
+  } finally {
+    gomb.disabled = false;
+    gomb.textContent = "Kép és szöveg elkészítése";
+  }
+});
+
+$("megoszt").addEventListener("click", async () => {
+  try { await navigator.share({ files: fajlok, title: "Repjegy-tipp" }); } catch (e) { if (e.name !== "AbortError") alert("A megosztás nem sikerült: " + e.message); }
+});
+// a betűk előre betöltődnek, hogy a gombnyomás gyors legyen
+betuk().catch(() => {});
+</script>
+</body>
+</html>
