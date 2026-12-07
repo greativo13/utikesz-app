@@ -30,6 +30,13 @@
   .csali .urlap{margin-top:28px;min-height:420px}
   .csali .apro{font-size:13px;line-height:1.55;color:var(--muted);margin-top:16px}
   .csali .apro a{color:var(--ink)}
+  .csali .ugro{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px}
+  .csali .ugro a{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;font-size:18px;line-height:1.3;padding:14px 26px;border-radius:7px;border:1px solid var(--ink)}
+  .csali .ugro a:hover{background:#315444}
+  .csali .ugro span{font-size:14px;color:var(--muted)}
+  .csali .urlap{scroll-margin-top:16px}
+  @media (min-width:860px){.csali .ugro{display:none}}
+  html{scroll-behavior:smooth}
 </style>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c2d4dac08e9b43f994dd0b1c3fa74c93"}'></script>
 </head>
@@ -43,13 +50,14 @@
     <p class="edition">INGYENES ÍZELÍTŐ · ADVENT 2026/2027</p>
     <h1>Krakkó<br>egy nap alatt</h1>
     <p class="bev">Egy nyugodt decemberi nap a főtértől a Wawelen át Kazimierzig, este pedig vissza a fényekhez. Az Útikész krakkói kalauzából válogattam, hogy könnyebb legyen elindulni.</p>
+    <p class="ugro"><a href="#urlap">Kérem ingyen a PDF-et</a><span>Egy e-mail-cím és egy pipa, regisztráció nem kell.</span></p>
     <ul>
       <li>Délelőtt: Flórián-kapu, főtér és karácsonyi vásár, Mária-templom</li>
       <li>Ebéd a Plac Szczepańskin, két hellyel és árakkal</li>
       <li>Délután: Wawel és Kazimierz, este vissza a fényekért</li>
       <li>Időtartamok, belépők, tippek és egy B terv hideg időre</li>
     </ul>
-    <div class="urlap">
+    <div class="urlap" id="urlap">
       <div class="ml-embedded" data-form="WwIcEm"></div>
     </div>
     <p class="apro">4 oldalas PDF, telefonon és nyomtatva is olvasható. Az űrlapot és a leveleket a MailerLite szolgáltatja. Az adatkezelésről az <a href="./adatvedelem.html">adatkezelési tájékoztatóban</a> olvashatsz. Az Útikész tervet és információt ad, a szállást, a jegyeket és a programokat te foglalod le.</p>
