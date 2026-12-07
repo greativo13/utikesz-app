@@ -118,7 +118,9 @@
     </div>
   </section>
 </main>
-<script>document.querySelectorAll("[data-eddig]").forEach(function(e){if(new Date()>=new Date(e.dataset.eddig+"T00:00:00+01:00"))e.remove();});</script>
+<script>document.querySelectorAll("[data-eddig]").forEach(function(e){if(new Date()>=new Date(e.dataset.eddig+"T00:00:00+01:00"))e.remove();});
+// A hirdetés UTM-paramétereit a Tally-linkekbe is átadja (rejtett mezők), hogy a beküldésnél látszódjon a forrás.
+(function(){var q=new URLSearchParams(location.search),k=["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].filter(function(x){return q.get(x);});if(!k.length)return;document.querySelectorAll('a[href^="https://tally.so/"]').forEach(function(a){var u=new URL(a.href);k.forEach(function(x){u.searchParams.set(x,q.get(x));});a.href=u.toString();});})();</script>
 <footer class="wrap footer"><a class="brand" href="./honlap.html"><img src="./site-utikesz-logo.png" alt=""><span>Útikész</span></a><p class="legal-links"><a href="./aszf.html">ÁSZF</a> · <a href="./adatvedelem.html">Adatkezelési tájékoztató</a> · <a href="./impresszum.html">Impresszum</a></p><small>© 2026 Útikész</small></footer>
 </body>
 </html>
