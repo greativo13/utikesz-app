@@ -1,7 +1,7 @@
 /* global __FILES__, __PAGES__ */
 // Offline cache for the standalone Útikész app. The build fills in the
 // version and the file list (see offlineServiceWorker in vite.config.ts).
-const CACHE = "utikesz-15a9d3a1g139";
+const CACHE = "utikesz-15a9d3a1g141";
 const FILES = ["./","apple-touch-icon-utikesz.png","assets/SourceSerif4-Regular-IpLKW43r.ttf","assets/brand-BPTnrhb-.js","assets/brand-BySCb97_.css","assets/brand-logo-FUcf9O6A.png","assets/cover-picker-CP6CkXhB.js","assets/cover-picker-gQGF4XJM.css","assets/figtree-latin-ext-wght-normal-DCwSJGxG.woff2","assets/figtree-latin-wght-normal-D_ZTVpCC.woff2","assets/guide-cards-DIQ7gT6v.js","assets/index-CkQEJg138.js","assets/index-pVr8jCdS.css","assets/jsx-runtime-CB2SzCab.js","assets/leaflet-src-BkZtBaGN.js","assets/pdf-tz1385Q_.js","assets/pdf.worker.min-BQ4fozmn.js","assets/pdf.worker.min-rsCePomN.mjs","brand-logo.png","icon-192.png","icon-512.png","icon.svg","index.html","manifest.webmanifest"];
 // The other pages (offer studio, website, workshop) and their files. They
 // are not downloaded with the phone app, only once someone opens them.
