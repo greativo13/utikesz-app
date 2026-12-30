@@ -63,7 +63,8 @@
     <p class="apro">4 oldalas PDF, telefonon és nyomtatva is olvasható. Az űrlapot és a leveleket a MailerLite szolgáltatja. Az adatkezelésről az <a href="./adatvedelem.html">adatkezelési tájékoztatóban</a> olvashatsz. Az Útikész tervet és információt ad, a szállást, a jegyeket és a programokat te foglalod le.</p>
   </div>
 </main>
-<footer class="wrap footer"><a class="brand" href="./honlap.html"><img src="./site-utikesz-logo.png" alt=""><span>Útikész</span></a><p class="legal-links"><a href="./aszf.html">ÁSZF</a> · <a href="./adatvedelem.html">Adatkezelési tájékoztató</a> · <a href="./impresszum.html">Impresszum</a></p><small>© 2026 Útikész</small></footer>
+<footer class="wrap footer"><a class="brand" href="./honlap.html"><img src="./site-utikesz-logo.png" alt=""><span>Útikész</span></a><p class="legal-links"><a href="./aszf.html">ÁSZF</a> · <a href="./adatvedelem.html">Adatkezelési tájékoztató</a> · <a href="./impresszum.html">Impresszum</a></p><small>© <span id="year">2026</span> Útikész</small></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear()</script>
 <!-- MailerLite: az univerzális kód tölti be a beágyazott űrlapot (data-form="WwIcEm"). -->
 <script>
   (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');

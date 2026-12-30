@@ -15,7 +15,7 @@
 <main class="wrap legal">
 <p class="edition">JOGI TUDNIVALÓK</p>
 <h1>Adatkezelési tájékoztató</h1>
-<p class="legal-meta">Hatályos: 2026. december 30-tól. Változás: bankkártyás fizetésnél a SimplePay Zrt. adatfeldolgozóként (adatfeldolgozók táblázata).</p>
+<p class="legal-meta">Hatályos: 2026. december 30-tól. Változás: bankkártyás fizetésnél a SimplePay Zrt. adatfeldolgozóként, a kalauzok kiküldésénél a Resend és a Supabase (adatfeldolgozók táblázata), a látogatottsági statisztika pontosítása (3.1. pont).</p>
 
 <div class="legal-box">
 <p><strong>Röviden.</strong> Csak azt kérjük el, ami az ajánlathoz, a rendeléshez és a számlához kell. Leveleket csak akkor küldünk, ha az ingyenes útvonal kérésekor ehhez hozzájárultál, és bármikor leiratkozhatsz. Az app fiók nélkül működik, az útiterved a saját eszközödön marad, nem töltjük fel sehova. Nincs reklámkövetés, nincs elemző süti. Bármikor kérheted az adataid másolatát vagy törlését.</p>
@@ -91,7 +91,7 @@ Az űrlapot és a leveleket a MailerLite szolgáltatásával kezeljük. A Mailer
 <tr><td>Munkamenet-tároló (sessionStorage)</td><td>Egy jelző, amely indítási hiba esetén egyszer újrapróbálja a betöltést.</td><td>A böngészőfül bezárásáig.</td></tr>
 </tbody>
 </table>
-<p>Ezek a tárolók kizárólag az általad kért funkciókhoz (útiterv megjelenítése, offline használat, a beállításaid megőrzése) szükségesek, ezért használatukhoz nem kell külön hozzájárulás (az elektronikus hírközlésről szóló 2003. évi C. törvény 155. § (4) bekezdése). <strong>Sütit (cookie-t) az app és a honlap nem helyez el</strong>, kivéve az ingyenes útvonal feliratkozó oldalát, ahol az űrlap és a robotszűrés működéséhez szükséges sütiket (lásd 4. pont). Elemző vagy reklámkövető eszközt nem használunk.</p>
+<p>Ezek a tárolók kizárólag az általad kért funkciókhoz (útiterv megjelenítése, offline használat, a beállításaid megőrzése) szükségesek, ezért használatukhoz nem kell külön hozzájárulás (az elektronikus hírközlésről szóló 2003. évi C. törvény 155. § (4) bekezdése). <strong>Sütit (cookie-t) az app és a honlap nem helyez el</strong>, kivéve az ingyenes útvonal feliratkozó oldalát, ahol az űrlap és a robotszűrés működéséhez szükséges sütiket (lásd 4. pont). Reklámkövetőt és az egyéni viselkedést elemző eszközt nem használunk, csak a 4. pontban leírt, süti nélküli, összesített látogatottsági statisztikát.</p>
 <h3>3.2. Törlés</h3>
 <p>Az archiválás megőrzi az utat. Az út végleges törlése eltávolítja az útiterv adatait, listáit és a hozzá tartozó, máshol nem használt fájlokat. A korábban letöltött PDF-eket és exportokat a saját eszközödön külön töröld. A teljes eltávolításhoz töröld a böngésző webhelyadatait ennél a címnél. Ez a böngészőben tárolt többi Útikész-adatot is törli.</p>
 <h3>3.3. Online funkciók az appban</h3>
@@ -128,13 +128,14 @@ Az űrlapot és a leveleket a MailerLite szolgáltatásával kezeljük. A Mailer
 <tr><td>Zoho Corporation B.V.</td><td>E-mail: a hello@utikesz.hu postafiók (Zoho Mail)</td><td>EU (műszaki támogatásnál indiai hozzáférés lehetséges)</td></tr>
 <tr><td>Google LLC / Google Ireland Ltd.</td><td>Korábbi levelezés (Gmail), fájltárolás és az ajánlatkészítő adatainak szinkronizálása (Google Drive)</td><td>EU és USA</td></tr>
 <tr><td>Microsoft Ireland Operations Ltd. / Microsoft Corporation</td><td>Levelezőprogram (Outlook), amely a leveleket szinkronizálja</td><td>EU és USA</td></tr>
+<tr><td>Plus Five Five, Inc. (Resend), 2261 Market Street #5039, San Francisco, CA 94114, USA</td><td>A megrendelt kalauzt tartalmazó e-mail kiküldése: név, e-mail-cím, a megrendelt kalauz</td><td>USA</td></tr>
 <tr><td>KBOSS.hu Kft. (Számlázz.hu)</td><td>Számlakiállítás és -tárolás</td><td>Magyarország (EU)</td></tr>
 <tr><td>SimplePay Zrt. (1138 Budapest, Váci út 135–139. B. ép. 5. em.)</td><td>Bankkártyás fizetés lebonyolítása: a számlához tartozó név, e-mail-cím, számlázási cím és a fizetendő összeg átadása a fizetéshez (a kártyaadatokat csak a SimplePay kezeli). Adatkezelési tájékoztatója: simplepay.hu/adatkezelesi-tajekoztatok</td><td>Magyarország (EU)</td></tr>
 <tr><td>Digit Draft Kft. (Taxo) és szakmai partnere, a Taxsolve Kft.</td><td>Könyvelés, adó- és járulékbevallás a számlák adatai alapján</td><td>Magyarország (EU)</td></tr>
 <tr><td>A szolgáltató bankja</td><td>A befizetés fogadása</td><td>Magyarország (EU)</td></tr>
 <tr><td>GitHub, Inc.</td><td>A honlap és az app tárhelye</td><td>USA</td></tr>
 <tr><td>Cloudflare, Inc.</td><td>Az utikesz.hu domain névszervere és átirányítása, sütimentes látogatottsági statisztika (Web Analytics)</td><td>EU és USA</td></tr>
-<tr><td>Supabase</td><td>A honlap nyilvános tartalmának kiszolgálása</td><td>EU és Szingapúr</td></tr>
+<tr><td>Supabase</td><td>A honlap nyilvános tartalmának kiszolgálása, valamint a GO-rendelések teljesítése: név, e-mail-cím, a megrendelt kalauz, rendelés- és számlaszám tárolása, a kalauz letöltése</td><td>EU és Szingapúr</td></tr>
 </tbody>
 </table>
 <p>Jogszabály alapján a Nemzeti Adó- és Vámhivatal a számlaadatokat, bíróság vagy hatóság megkeresése esetén a megkeresésben megjelölt adatokat kaphatja meg.</p>
@@ -168,6 +169,7 @@ Az űrlapot és a leveleket a MailerLite szolgáltatásával kezeljük. A Mailer
 <p>Ha a tájékoztató lényegesen változik, az új változatot itt tesszük közzé a hatálybalépés dátumával. Folyamatban lévő megrendelésnél e-mailben is jelezzük a változást.</p>
 </section>
 </main>
-<footer class="wrap footer"><a class="brand" href="./honlap.html"><img src="./site-utikesz-logo.png" alt=""><span>Útikész</span></a><p class="legal-links"><a href="./aszf.html">ÁSZF</a> · <a href="./adatvedelem.html">Adatkezelési tájékoztató</a> · <a href="./impresszum.html">Impresszum</a></p><small>© 2026 Útikész</small></footer>
+<footer class="wrap footer"><a class="brand" href="./honlap.html"><img src="./site-utikesz-logo.png" alt=""><span>Útikész</span></a><p class="legal-links"><a href="./aszf.html">ÁSZF</a> · <a href="./adatvedelem.html">Adatkezelési tájékoztató</a> · <a href="./impresszum.html">Impresszum</a></p><small>© <span id="year">2026</span> Útikész</small></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear()</script>
 </body>
 </html>
